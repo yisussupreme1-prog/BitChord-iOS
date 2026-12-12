@@ -32,7 +32,7 @@ struct AppShell: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        RootTabView()
+        JoiRootTabView()
             .id(model.languageRevision)
             .environment(model)
             .environment(model.router)
