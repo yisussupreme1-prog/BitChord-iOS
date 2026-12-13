@@ -1,36 +1,26 @@
 workflows:
-  ios-workflow:
-    name: iOS Workflow
+  ios-build:
+    name: BitChord unsigned IPA for SideStore
     max_build_duration: 120
     environment:
       xcode: latest
     scripts:
-      - name: Install dependencies
+      - name: Compile for iOS device
         script: |
-          cd "$FCI_BUILD_DIR"
-          # BitChord usa Swift Package Manager (BitChordKit/Package.swift); las dependencias
-          # se resuelven solas con xcodebuild. Si hubiera CocoaPods, descomenta:
-          # bundle install && bundle exec pod install
-      - name: Build archive
-        script: |
-          cd "$FCI_BUILD_DIR"
-          xcodebuild -workspace App/BitChord.xcworkspace \
+          xcodebuild \
+            -workspace BitChord.xcworkspace \
             -scheme BitChord \
             -configuration Release \
             -sdk iphoneos \
-            -archivePath "$FCI_BUILD_DIR/build/BitChord.xcarchive" \
-            archive
-      - name: Export IPA
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - name: Package unsigned IPA for SideStore
         script: |
-          cd "$FCI_BUILD_DIR"
-          xcodebuild -exportArchive \
-            -archivePath build/BitChord.xcarchive \
-            -exportOptionsPlist ExportOptions.plist \
-            -exportPath build/ipa
+          mkdir -p build/ipa/Payload
+          ditto build/DerivedData/Build/Products/Release-iphoneos/BitChord.app build/ipa/Payload/BitChord.app
+          cd build/ipa
+          /usr/bin/zip -qry BitChord-unsigned.ipa Payload
     artifacts:
       - build/ipa/*.ipa
-      - build/BitChord.xcarchive/**
-    publishing:
-      email:
-        recipients:
-          - $RECIPIENT_EMAIL
+      - build/DerivedData/Build/Products/Release-iphoneos/*.app
