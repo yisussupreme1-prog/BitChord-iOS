@@ -1,5 +1,6 @@
 import BitChordCore
 import SwiftUI
+import Theming
 
 /// Explore (ports ui/screens/ExploreScreen.kt and its place on the Explore tab in MainActivity.kt).
 ///
@@ -8,10 +9,12 @@ import SwiftUI
 /// a tile opens its playlists (``MoodGenreScreen``). Pull to refresh.
 struct ExploreScreen: View {
     @Environment(AppModel.self) private var model
+    @Environment(PlayerController.self) private var player
     @State private var explore = ExploreModel()
 
     var body: some View {
         let state = explore.state
+        ArtworkPaletteReader(artwork: player.currentSong?.thumbnailUrl) { palette in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 // One container per state (see HomeScreen: rows of different branches sharing ids
@@ -30,6 +33,8 @@ struct ExploreScreen: View {
                 }
             }
             .padding(.bottom, 16)
+        }
+        .background(ArtworkWash(palette: palette))
         }
         .refreshable { await explore.refresh(model.repository) }
         #if DEBUG

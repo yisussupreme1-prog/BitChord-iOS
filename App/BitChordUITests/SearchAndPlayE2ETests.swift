@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 
 /// The app working end to end against the real YouTube Music: search, tap, hear it (the position
 /// advances), and an album played from its page. Part of the BitChordE2E test plan: they need the
@@ -37,7 +37,7 @@ final class SearchAndPlayE2ETests: XCTestCase {
         let started = try waitForPosition(atLeast: 0.5, timeout: 45)
         Thread.sleep(forTimeInterval: 5)
         let later = try position()
-        XCTAssertGreaterThan(later - started, 3, "playback did not advance: \(started) s → \(later) s")
+        XCTAssertGreaterThan(later - started, 3, "playback did not advance: \(started) s â†’ \(later) s")
     }
 
     func testAnAlbumOpenedFromSearchPlaysOneOfItsTracksOnShuffle() throws {
@@ -76,7 +76,7 @@ final class SearchAndPlayE2ETests: XCTestCase {
     // MARK: - Helpers
 
     private func search(_ query: String) {
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 15))
         searchTab.tap()
         let field = app.textFields["search.field"]
@@ -108,3 +108,4 @@ final class SearchAndPlayE2ETests: XCTestCase {
         return last
     }
 }
+

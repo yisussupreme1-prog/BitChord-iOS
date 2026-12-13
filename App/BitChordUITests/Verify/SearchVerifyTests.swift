@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 
 /// Verifies Search, driven the way a user does it, with a screenshot per step. Run it from the
 /// folder that holds `BitChord.xcworkspace`:
@@ -12,7 +12,7 @@ final class SearchVerifyTests: XCTestCase {
         let app = launchForVerify()
         capture(app, "1-launched")
 
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 15), "no Search tab")
         searchTab.tap()
         let field = app.textFields["search.field"]
@@ -29,3 +29,4 @@ final class SearchVerifyTests: XCTestCase {
         XCTAssertTrue(found, "no top result or song row 25 s after searching (see 3-results)")
     }
 }
+

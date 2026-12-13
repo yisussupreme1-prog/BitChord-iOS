@@ -261,10 +261,10 @@ final class MiniPlayerTests: XCTestCase {
     func testTheMiniPlayerSitsAboveTheTabBar() async throws {
         let shell = try await shellWithMiniPlayer()
         let window = try XCTUnwrap(shell.host.view.window)
-        let tabBar = try XCTUnwrap(shell.host.view.allSubviews.compactMap { $0 as? UITabBar }.first, "no tab bar")
+        let tabBar = try XCTUnwrap(shell.host.view.accessibilityElement(withIdentifier: "tabBar.joi"), "no Joi tab bar")
         let screen = try XCTUnwrap(window.windowScene?.screen)
         let mini = window.convert(shell.mini.accessibilityFrame, from: screen.coordinateSpace)
-        let bar = tabBar.convert(tabBar.bounds, to: window)
+        let bar = window.convert(tabBar.accessibilityFrame, from: screen.coordinateSpace)
 
         XCTAssertGreaterThan(mini.height, 0, "the mini player has no frame: \(mini)")
         XCTAssertLessThanOrEqual(mini.maxY, bar.minY + 1, "the mini player \(mini) overlaps the tab bar \(bar)")
@@ -272,24 +272,26 @@ final class MiniPlayerTests: XCTestCase {
 }
 
 private extension UIView {
-    /// The accessibility element that directly holds the one labelled `label`: SwiftUI's container
-    /// for a group of controls, which is what a tap on the group lands on.
-    func accessibilityParent(ofLabel label: String) -> NSObject? {
-        func find(_ element: Any, parent: NSObject?) -> NSObject? {
+    /// Finds a SwiftUI accessibility element by its explicit identifier, including elements
+    /// exposed through `accessibilityElements` rather than UIKit's view hierarchy.
+    func accessibilityElement(withIdentifier identifier: String) -> NSObject? {
+        func find(_ element: Any) -> NSObject? {
             if let object = element as? NSObject {
-                if object.accessibilityLabel == label, let parent { return parent }
+                if (object as? UIAccessibilityIdentification)?.accessibilityIdentifier == identifier {
+                    return object
+                }
                 for child in object.accessibilityElements ?? [] {
-                    if let found = find(child, parent: object) { return found }
+                    if let found = find(child) { return found }
                 }
             }
             if let view = element as? UIView {
                 for child in view.subviews {
-                    if let found = find(child, parent: parent) { return found }
+                    if let found = find(child) { return found }
                 }
             }
             return nil
         }
-        return find(self, parent: nil)
+        return find(self)
     }
 }
 

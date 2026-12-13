@@ -6,6 +6,8 @@ import SwiftUI
 // only names the few values the app draws that iOS has no semantic colour for.
 
 enum AppTheme {
+    /// Joi-inspired warm selection colour used throughout the redesigned shell.
+    static let joiOrange = Color(red: 0xF0 / 255, green: 0x6A / 255, blue: 0x22 / 255)
     /// Apple Music's red, kept for the spots that want it whatever the theme (Replay's rank badge).
     static let accentRed = Color(red: 0xFA / 255, green: 0x2D / 255, blue: 0x48 / 255)
 

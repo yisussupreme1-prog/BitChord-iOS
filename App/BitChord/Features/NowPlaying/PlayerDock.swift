@@ -704,7 +704,7 @@ private struct Docked: ViewModifier {
             content
                 .frame(width: rect.width, height: rect.height)
                 #if DEBUG
-                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { dock.probeShown[shape.role] = $0 }
+                .observeGeometryChange(of: { $0.frame(in: .global) }) { dock.probeShown[shape.role] = $0 }
                 #endif
                 .modifier(BannerDissolve(share: shape.dissolves ? placed.dissolve : nil))
                 .clipShape(RoundedRectangle(cornerRadius: placed.corner, style: .continuous))

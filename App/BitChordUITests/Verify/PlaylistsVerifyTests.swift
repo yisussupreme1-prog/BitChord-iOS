@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 
 /// Verifies Library and playlists, driven the way a user does it. A song goes into two
 /// playlists from one sheet, and a page's header carries its total play time. Run it from the
@@ -15,7 +15,7 @@ final class PlaylistsVerifyTests: XCTestCase {
         let app = launchForVerify(["-collectionsDemo"])
         capture(app, "1-launched")
 
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 15), "no Search tab")
         searchTab.tap()
         let field = app.textFields["search.field"]
@@ -77,7 +77,7 @@ final class PlaylistsVerifyTests: XCTestCase {
         continueAfterFailure = false
         let app = launchForVerify(["-collectionsDemo"])
 
-        let libraryTab = app.tabBars.buttons.element(boundBy: 2)
+        let libraryTab = app.buttons["tab.library"]
         XCTAssertTrue(libraryTab.waitForExistence(timeout: 15), "no Library tab")
         libraryTab.tap()
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "screen.library").firstMatch
@@ -86,7 +86,7 @@ final class PlaylistsVerifyTests: XCTestCase {
 
         // An album from Search rather than a Library card: the On device shelf's cards carry the
         // same `libraryCard` identifier and open Downloads, not a release page.
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 10), "no Search tab")
         searchTab.tap()
         let field = app.textFields["search.field"]
@@ -103,7 +103,7 @@ final class PlaylistsVerifyTests: XCTestCase {
 
         XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "screen.detail").firstMatch
             .waitForExistence(timeout: 25), "the album page did not open")
-        // The metadata line is uppercased: "ALBUM • 2001 • 14 TRACKS • 41 MIN", or "1H 25M".
+        // The metadata line is uppercased: "ALBUM â€¢ 2001 â€¢ 14 TRACKS â€¢ 41 MIN", or "1H 25M".
         let meta = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@",
                                                         ".*([0-9]+ MIN|[0-9]+H [0-9]+M).*"))
             .firstMatch
@@ -111,3 +111,4 @@ final class PlaylistsVerifyTests: XCTestCase {
         capture(app, "3-page-header-play-time")
     }
 }
+

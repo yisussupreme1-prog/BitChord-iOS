@@ -12,7 +12,7 @@ enum CollectionsType {
     /// displayLarge — the Library title, an artist's name.
     static let display = Font.largeTitle.weight(.heavy)
     /// headlineMedium — shelf headings, a release's title.
-    static let headline = Font.title2.weight(.bold)
+    static let headline = Font.title2.weight(.heavy)
     /// titleLarge — sheet panel titles.
     static let titleLarge = Font.title3.weight(.bold)
     /// titleMedium — row titles, card titles, the credit line.
@@ -127,8 +127,8 @@ struct LibraryShelfCard: View {
         VStack(alignment: .leading, spacing: 0) {
             cover
                 .aspectRatio(1, contentMode: .fit)
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.5))
+                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Color.primary.opacity(0.06), lineWidth: 0.5))
             HStack(spacing: 4) {
                 if isPinned {
                     Image(systemName: "pin.fill")

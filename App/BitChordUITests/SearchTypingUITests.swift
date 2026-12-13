@@ -1,7 +1,7 @@
-import XCTest
+﻿import XCTest
 
 /// The Search tab's field: tapping the tab focuses it and brings the keyboard up (Android's
-/// `LaunchedEffect(focusRequested)`), and every keystroke lands — the field and keyboard stay put
+/// `LaunchedEffect(focusRequested)`), and every keystroke lands â€” the field and keyboard stay put
 /// while the completions list takes over the page beneath them.
 ///
 /// Offline-safe: it asserts only on what was typed into the field, never on a network answer.
@@ -57,7 +57,7 @@ final class SearchTypingUITests: XCTestCase {
     // MARK: - Helpers
 
     private func tapSearchTab() {
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 15))
         searchTab.tap()
     }
@@ -71,3 +71,4 @@ final class SearchTypingUITests: XCTestCase {
         return false
     }
 }
+

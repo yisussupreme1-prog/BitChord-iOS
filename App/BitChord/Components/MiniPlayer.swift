@@ -1,4 +1,4 @@
-import BitChordCore
+﻿import BitChordCore
 import SwiftUI
 
 // Ports ui/components/MiniPlayer.kt: the frosted bar above the tab bar. Play/pause, next, a
@@ -57,7 +57,7 @@ struct MiniPlayer: View {
             ArtworkImage(song: song, pixels: ArtworkSize.row)
                 .frame(width: 40, height: 40)
                 .opacity(router.nowPlaying.coversMiniArt ? 0 : 1)
-                .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .global) }) { rect in
+                .observeGeometryChange(of: { $0.frame(in: .global) }) { rect in
                     router.nowPlaying.reportMiniArt(MiniArt(rect: rect, corner: AppTheme.artCorner), on: tab)
                 }
             VStack(alignment: .leading, spacing: 1) {
@@ -99,9 +99,23 @@ struct MiniPlayer: View {
         .padding(.vertical, 8)
         .background {
             if settings.reduceDynamicBlur {
-                shape.fill(Color(.secondarySystemBackground))
+                shape.fill(Color(.secondarySystemBackground)).overlay {
+                    LinearGradient(
+                        colors: [AppTheme.joiOrange.opacity(0.18), AppTheme.joiOrange.opacity(0.06), .clear],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    }
+                    .clipShape(shape)
+                }
             } else {
-                shape.fill(.regularMaterial)
+                shape.fill(.regularMaterial).overlay {
+                    LinearGradient(
+                        colors: [AppTheme.joiOrange.opacity(0.22), AppTheme.joiOrange.opacity(0.08), .clear],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    .clipShape(shape)
+                }
             }
         }
         .overlay(alignment: .bottom) {
@@ -109,7 +123,7 @@ struct MiniPlayer: View {
                 .padding(.horizontal, 22)
                 .padding(.bottom, 1)
         }
-        .overlay(shape.strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.5))
+        .overlay(shape.strokeBorder(Color.white.opacity(0.22), lineWidth: 0.8))
         .clipShape(shape)
         .contentShape(shape)
         .onTapGesture {

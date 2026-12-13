@@ -3,6 +3,7 @@ import Downloads
 import InnerTube
 import Replay
 import SwiftUI
+import Theming
 
 /// The Library tab (ports ui/screens/LibraryScreen.kt, placed the way MainActivity.kt places it).
 ///
@@ -17,11 +18,13 @@ import SwiftUI
 struct LibraryScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(AppSettings.self) private var settings
+    @Environment(PlayerController.self) private var player
 
     private var store: CollectionsStore { CollectionsStore.shared(for: model) }
 
     var body: some View {
         let store = store
+        ArtworkPaletteReader(artwork: player.currentSong?.thumbnailUrl) { palette in
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 0) {
                 ReplayEntry(cards: store.replayCards, holder: store.service.accountName,
@@ -32,10 +35,10 @@ struct LibraryScreen: View {
                     model.router.open(.replay)
                 }
                 let onDevice = LibraryShelves.onDevice(settings: settings, downloadedPlaylists: store.service.downloadedPlaylists)
-                LibraryGridShelf(shelf: onDevice, onOpen: open, onLongPress: longPress) {
-                    showAll(onDevice)
-                }
                 if !store.service.isSignedIn {
+                    LibraryGridShelf(shelf: onDevice, onOpen: open, onLongPress: longPress) {
+                        showAll(onDevice)
+                    }
                     MessageState(message: L10n.librarySignInDescription, actionLabel: L10n.signIn) {
                         model.router.present(.googleSignIn)
                     }
@@ -50,8 +53,13 @@ struct LibraryScreen: View {
                     case .success(let page):
                         accountShelves(page)
                     }
+                    LibraryGridShelf(shelf: onDevice, onOpen: open, onLongPress: longPress) {
+                        showAll(onDevice)
+                    }
                 }
             }
+        }
+        .background(ArtworkWash(palette: palette))
         }
         .collectionsListBottomInset()
         .navigationTitle(L10n.library)

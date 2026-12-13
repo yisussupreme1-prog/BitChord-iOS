@@ -321,7 +321,7 @@ private struct PortraitPlayer: View {
                         .frame(maxWidth: NowPlayingLayout.maxWidth)
                         .padding(.horizontal, NowPlayingLayout.gutter)
                         .padding(.top, 8)
-                        .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { height in
+                        .observeGeometryChange(of: { $0.size.height }) { height in
                             let base = (height - spread).rounded()
                             if abs(base - deckBase) > 0.5 { deckBase = base }
                         }
@@ -491,7 +491,7 @@ private struct PortraitPlayer: View {
         Color.clear
             .frame(width: side, height: side)
             .artworkSlot(.card)
-            .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named(Self.space)) }) { frame in
+            .observeGeometryChange(of: { $0.frame(in: .named(Self.space)) }) { frame in
                 if frame != sleeveFrame { sleeveFrame = frame }
             }
             .overlay(alignment: .bottom) { skipHint(side: side) }

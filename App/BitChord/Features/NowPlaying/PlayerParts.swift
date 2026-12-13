@@ -251,15 +251,11 @@ struct PlayerDeck: View {
         VStack(spacing: 0) {
             if model.panes.lyricsOpen {
                 PlayerLyricsStatus(session: model.lyrics) { model.sheet = .lyricsProvider }
-            } else {
-                PlayerLyricStrip(session: model.lyrics) {
-                    withAnimation(NowPlayingMotion.collapse) { model.panes.openLyrics() }
-                }
             }
+            PlayerTransport(compact: compact)
+            Spacer().frame(height: (compact ? 0 : 4) + spread / 2)
             PlayerScrubberView(scrub: model.scrub, loading: player.isSwappingVersion, badge: PlayerQuality.badge(player: player, app: app))
             Spacer().frame(height: (compact ? 0 : 8) + spread / 2)
-            PlayerTransport(compact: compact)
-            Spacer().frame(height: (compact ? 0 : 12) + spread / 2)
             if settings.hideVolumeBar {
                 // The slot keeps its footprint: a display preference shouldn't move the controls.
                 Color.clear.frame(height: 32)
@@ -280,19 +276,57 @@ struct PlayerTransport: View {
     var compact = false
 
     @Environment(PlayerController.self) private var player
+    @State private var shuffleTaps = PlayerTapThrottle(window: PlayerTapThrottle.shuffle)
+    @State private var repeatTaps = PlayerTapThrottle(window: PlayerTapThrottle.shuffle)
 
     var body: some View {
         let locked = player.controlsLocked
-        PlayerTransportRow(
-            isPlaying: player.playWhenReady,
-            isLoading: player.pipelineStatus == .resolving || player.isSwappingVersion,
-            previousEnabled: PlayerTransportState.previousEnabled(controlsLocked: locked, hasPrevious: player.hasPrevious, position: player.position),
-            nextEnabled: PlayerTransportState.nextEnabled(controlsLocked: locked, hasNext: player.hasNext),
-            compact: compact,
-            onPrevious: { player.previous() },
-            onPlayPause: { player.togglePlayPause() },
-            onNext: { player.next() }
-        )
+        HStack(spacing: compact ? 0 : 2) {
+            Button {
+                guard shuffleTaps.allow() else { return }
+                Haptics.shared.play(player.shuffleEnabled ? .toggleOff : .toggleOn)
+                player.toggleShuffle()
+            } label: {
+                Image(systemName: AppSymbol.shuffle)
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 48)
+            }
+            .foregroundStyle(player.shuffleEnabled ? AppTheme.joiOrange : .white.opacity(0.72))
+            .disabled(locked)
+            .opacity(locked ? 0.3 : 1)
+            .accessibilityLabel(player.shuffleEnabled ? L10n.shuffleOn : L10n.shuffleOff)
+            .accessibilityIdentifier("nowPlaying.shuffleTop")
+
+            PlayerTransportRow(
+                isPlaying: player.playWhenReady,
+                isLoading: player.pipelineStatus == .resolving || player.isSwappingVersion,
+                previousEnabled: PlayerTransportState.previousEnabled(controlsLocked: locked, hasPrevious: player.hasPrevious, position: player.position),
+                nextEnabled: PlayerTransportState.nextEnabled(controlsLocked: locked, hasNext: player.hasNext),
+                compact: compact,
+                onPrevious: { player.previous() },
+                onPlayPause: { player.togglePlayPause() },
+                onNext: { player.next() }
+            )
+
+            Button {
+                guard repeatTaps.allow() else { return }
+                switch player.repeatMode {
+                case .off: Haptics.shared.play(.toggleOn)
+                case .one: Haptics.shared.play(.toggleOff)
+                case .all: Haptics.shared.play(.select)
+                }
+                player.cycleRepeatMode()
+            } label: {
+                Image(systemName: player.repeatMode == .one ? AppSymbol.repeatOne : AppSymbol.repeatAll)
+                    .font(.system(size: 17, weight: .semibold))
+                    .frame(width: 44, height: 48)
+            }
+            .foregroundStyle(player.repeatMode == .off ? Color.white.opacity(0.72) : AppTheme.joiOrange)
+            .disabled(locked)
+            .opacity(locked ? 0.3 : 1)
+            .accessibilityLabel(PlayerRepeatText.label(player.repeatMode))
+            .accessibilityIdentifier("nowPlaying.repeatTop")
+        }
     }
 }
 
@@ -311,14 +345,10 @@ struct PlayerActions: View {
         VStack(spacing: 12) {
             PlayerActionRow(
                 panes: model.panes,
-                shuffleEnabled: player.shuffleEnabled,
-                repeatMode: player.repeatMode,
                 autoplayEnabled: player.isAutoplayEnabled,
                 party: model.party,
                 onToggleLyrics: { withAnimation(NowPlayingMotion.collapse) { model.panes.toggleLyrics() } },
                 onToggleQueue: { withAnimation(NowPlayingMotion.collapse) { model.panes.toggleQueue() } },
-                onToggleShuffle: { player.toggleShuffle() },
-                onCycleRepeat: { player.cycleRepeatMode() },
                 onToggleAutoplay: { player.toggleAutoplay() },
                 onOpenOutput: { model.sheet = .output },
                 onParty: openListenTogether

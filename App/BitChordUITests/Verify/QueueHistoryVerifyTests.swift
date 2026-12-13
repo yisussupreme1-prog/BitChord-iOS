@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 
 /// Verifies the queue's "Previously played" history (Android v1.8.1, kushagrasinghx/BitChord#167),
 /// driven the way a user does it, with a screenshot per step. Run it from the folder that holds
@@ -31,7 +31,7 @@ final class QueueHistoryVerifyTests: XCTestCase {
         capture(app, "1-launched")
 
         // Play the first song out of Search (the user path; queue starts empty under -uitesting).
-        app.tabBars.buttons.element(boundBy: 3).tap()
+        app.buttons["tab.search"].tap()
         let field = app.textFields["search.field"]
         XCTAssertTrue(field.waitForExistence(timeout: 10), "search.field is missing")
         field.typeText("daft punk\n")
@@ -93,3 +93,4 @@ final class QueueHistoryVerifyTests: XCTestCase {
         capture(app, "9-history-reached")
     }
 }
+

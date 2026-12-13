@@ -1,5 +1,6 @@
 import BitChordCore
 import SwiftUI
+import UIKit
 
 // Ports the scaffold of MainActivity.kt: four tabs (FloatingBottomBar), each with its own page
 // stack, the mini player riding above the tab bar, the queue-action toast, sheets over everything,
@@ -16,6 +17,7 @@ struct RootTabView: View {
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var layoutDirection
     @State private var downloadsReady = false
+    @State private var keyboardPresented = false
 
     var body: some View {
         @Bindable var router = router
@@ -25,6 +27,19 @@ struct RootTabView: View {
                     .tabItem { Label(tab.title, systemImage: tab.symbol) }
                     .tag(tab)
             }
+        }
+        .toolbar(.hidden, for: .tabBar)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if !keyboardPresented {
+                JoiFloatingTabBar(selection: tabSelection)
+            }
+        }
+        .tint(AppTheme.joiOrange)
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            keyboardPresented = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            keyboardPresented = false
         }
         .sheet(item: $router.sheet) { sheet in
             presented(SheetDestination(sheet: sheet))
@@ -36,7 +51,7 @@ struct RootTabView: View {
                 // The tabs stay drawn under the player, so pulling it down shows them.
                 .presentationBackground(.clear)
         }
-        .onGeometryChange(for: CGFloat.self, of: { $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom }) {
+        .observeGeometryChange(of: { $0.size.height + $0.safeAreaInsets.top + $0.safeAreaInsets.bottom }) {
             router.nowPlaying.travel = $0
         }
         .onChange(of: player.currentSong == nil) { _, nothingLoaded in
@@ -113,6 +128,50 @@ struct RootTabView: View {
     }
 }
 
+/// Floating capsule navigation inspired by Joi Tunes. Explore remains a first-class destination
+/// alongside the three destinations shown in Joi's compact bottom bar.
+private struct JoiFloatingTabBar: View {
+    @Binding var selection: AppTab
+
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(AppTab.allCases) { tab in
+                Button {
+                    selection = tab
+                } label: {
+                    Image(systemName: tab.symbol)
+                        .font(.system(size: 19, weight: selection == tab ? .semibold : .regular))
+                        .foregroundStyle(selection == tab ? Color.primary : Color.secondary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 42)
+                        .background {
+                            if selection == tab {
+                                Capsule().fill(AppTheme.joiOrange.opacity(0.2))
+                            }
+                        }
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tab.title)
+                .accessibilityIdentifier(tab.accessibilityID)
+                .accessibilityAddTraits(selection == tab ? .isSelected : [])
+            }
+        }
+        .padding(6)
+        .frame(maxWidth: 280)
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.08), lineWidth: 0.7))
+        .shadow(color: .black.opacity(0.14), radius: 16, y: 5)
+        .padding(.horizontal, 28)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity)
+        .background(.clear)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("tabBar.joi")
+    }
+}
+
 /// One tab: its root screen in a NavigationStack over the router's path for it, with the mini
 /// player and the queue notice inset above the tab bar so every page scrolls clear of them.
 struct TabStack: View {
@@ -131,6 +190,7 @@ struct TabStack: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             BottomAccessory(tab: tab)
         }
+        .toolbar(.hidden, for: .tabBar)
     }
 
     private var pathBinding: Binding<[AppRoute]> {

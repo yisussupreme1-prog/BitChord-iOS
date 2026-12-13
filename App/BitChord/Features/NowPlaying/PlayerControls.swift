@@ -468,19 +468,14 @@ struct PlayerTapThrottle {
 /// queue is up — that's when those are what you're about to reach for.
 struct PlayerActionRow: View {
     let panes: PlayerPaneState
-    var shuffleEnabled: Bool
-    var repeatMode: RepeatMode
     var autoplayEnabled: Bool
     var party: PlayerPartyBadge
     var onToggleLyrics: () -> Void
     var onToggleQueue: () -> Void
-    var onToggleShuffle: () -> Void
-    var onCycleRepeat: () -> Void
     var onToggleAutoplay: () -> Void
     var onOpenOutput: () -> Void
     var onParty: () -> Void
 
-    @State private var shuffleTaps = PlayerTapThrottle(window: PlayerTapThrottle.shuffle)
     @State private var autoplayTaps = PlayerTapThrottle(window: PlayerTapThrottle.autoplay)
 
     var body: some View {
@@ -511,26 +506,6 @@ struct PlayerActionRow: View {
 
     private var queueModes: some View {
         Pill {
-            PillSegment(symbol: AppSymbol.shuffle, highlighted: shuffleEnabled, width: 52,
-                        label: shuffleEnabled ? L10n.shuffleOn : L10n.shuffleOff) {
-                guard shuffleTaps.allow() else { return }
-                Haptics.shared.play(shuffleEnabled ? .toggleOff : .toggleOn)
-                onToggleShuffle()
-            }
-            .accessibilityIdentifier("nowPlaying.shuffle")
-            PillDivider()
-            PillSegment(symbol: repeatMode == .one ? AppSymbol.repeatOne : AppSymbol.repeatAll,
-                        highlighted: repeatMode != .off, width: 52, label: PlayerRepeatText.label(repeatMode)) {
-                // Three states, so the buzz tracks the edges of the cycle.
-                switch repeatMode {
-                case .off: Haptics.shared.play(.toggleOn)
-                case .one: Haptics.shared.play(.toggleOff)
-                case .all: Haptics.shared.play(.select)
-                }
-                onCycleRepeat()
-            }
-            .accessibilityIdentifier("nowPlaying.repeat")
-            PillDivider()
             PillSegment(symbol: AppSymbol.infinity, highlighted: autoplayEnabled, width: 52,
                         label: autoplayEnabled ? L10n.autoplayOn : L10n.autoplayOff) {
                 guard autoplayTaps.allow() else { return }

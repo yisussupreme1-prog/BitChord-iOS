@@ -2,6 +2,7 @@ import BitChordCore
 import InnerTube
 import PlaybackQueue
 import SwiftUI
+import Theming
 
 /// Home (ports ui/screens/HomeScreen.kt and how MainActivity.kt places it on the Home tab).
 ///
@@ -19,12 +20,14 @@ import SwiftUI
 struct HomeScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(AppSettings.self) private var settings
+    @Environment(PlayerController.self) private var player
     @State private var feed = HomeFeedModel()
     /// The shelves on screen (by `feedKey`), so paging only runs while the tail is in view.
     @State private var onScreen: Set<String> = []
 
     var body: some View {
         let state = feed.state
+        ArtworkPaletteReader(artwork: player.currentSong?.thumbnailUrl) { palette in
         GeometryReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -66,6 +69,8 @@ struct HomeScreen: View {
             .refreshable {
                 await feed.refresh(model.repository, listener: model.accounts.listenerKey, signedIn: model.accounts.isSignedIn)
             }
+        }
+        .background(ArtworkWash(palette: palette))
         }
         .navigationTitle(L10n.listenNow)
         .navigationBarTitleDisplayMode(.large)

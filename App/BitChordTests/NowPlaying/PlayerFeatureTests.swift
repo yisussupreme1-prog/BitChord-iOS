@@ -328,8 +328,8 @@ final class ShuffleAndRepeatTests: XCTestCase {
         var panes = PlayerPaneState()
         panes.openQueue()
         let row = PlayerActionRow(
-            panes: panes, shuffleEnabled: true, repeatMode: .one, autoplayEnabled: true, party: PlayerPartyBadge(),
-            onToggleLyrics: {}, onToggleQueue: {}, onToggleShuffle: {}, onCycleRepeat: {}, onToggleAutoplay: {},
+            panes: panes, autoplayEnabled: true, party: PlayerPartyBadge(),
+            onToggleLyrics: {}, onToggleQueue: {}, onToggleAutoplay: {},
             onOpenOutput: {}, onParty: {}
         )
         assertRendered(hostAndLayOut(row.padding().background(Color.black), size: CGSize(width: 393, height: 120)))

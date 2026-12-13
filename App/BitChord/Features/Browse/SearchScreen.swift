@@ -2,6 +2,7 @@ import BitChordCore
 import InnerTube
 import PlaybackQueue
 import SwiftUI
+import Theming
 
 /// Search (ports ui/screens/SearchScreen.kt and its wiring in MainActivity.kt).
 ///
@@ -21,11 +22,13 @@ import SwiftUI
 struct SearchScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(SearchHistory.self) private var history
+    @Environment(PlayerController.self) private var player
     @State private var search = SearchModel()
     @State private var pendingPlay: String?
     @FocusState private var fieldFocused: Bool
 
     var body: some View {
+        ArtworkPaletteReader(artwork: player.currentSong?.thumbnailUrl) { palette in
         VStack(spacing: 0) {
             VStack(spacing: 0) {
                 SearchField(text: queryBinding, focus: $fieldFocused) { search.submit() }
@@ -50,6 +53,8 @@ struct SearchScreen: View {
         }
         // Search has no big in-list heading to hand its title to — the field takes that space —
         // so the bar's title is always up, as on Android.
+        .background(ArtworkWash(palette: palette))
+        }
         .navigationTitle(L10n.search)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {

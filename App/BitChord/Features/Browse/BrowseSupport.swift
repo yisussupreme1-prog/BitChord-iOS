@@ -111,7 +111,7 @@ enum BrowseMetrics {
 /// the reader's text size (Theme.kt's sizes are the default-size equivalents).
 enum BrowseFont {
     /// `headlineMedium`: section headings.
-    static let headline = Font.title2.weight(.bold)
+    static let headline = Font.title2.weight(.heavy)
     /// `titleLarge`: hero card and top-result titles.
     static let titleLarge = Font.title3.weight(.bold)
     /// `titleMedium`: row and card titles.

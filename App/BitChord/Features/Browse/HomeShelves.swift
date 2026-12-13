@@ -78,7 +78,7 @@ struct HomeShelfCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            CroppedArtwork(raw: item.thumbnailUrl, pixels: ArtworkSize.card, width: BrowseMetrics.shelfCardWidth, cornerRadius: 12)
+            CroppedArtwork(raw: item.thumbnailUrl, pixels: ArtworkSize.card, width: BrowseMetrics.shelfCardWidth, cornerRadius: 16)
             Text(item.title)
                 .font(BrowseFont.title)
                 .foregroundStyle(.primary)

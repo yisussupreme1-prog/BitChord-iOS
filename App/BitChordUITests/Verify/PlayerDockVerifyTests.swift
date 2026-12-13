@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 
 /// Verifies that the player moves between the mini player and open by a tap, a pull and the close
 /// button, with the mini player's cover hidden while the player is in flight. Run it from the
@@ -204,7 +204,7 @@ final class PlayerDockVerifyTests: XCTestCase {
             let art = try XCTUnwrap(sample.art, "no artwork rect mid-flight: \(sample.raw)")
             let landing = try XCTUnwrap(sample.open, "no open rect mid-flight: \(sample.raw)")
             // The place it was given moves while the cover's safe area arrives; the curve is to that place.
-            // y(t) = mini.y - t² (mini.y - landing.y); the probe's t and its rect are a frame apart.
+            // y(t) = mini.y - tÂ² (mini.y - landing.y); the probe's t and its rect are a frame apart.
             let t = sample.t
             let x = mini[0] + t * (landing[0] - mini[0])
             let width = mini[2] + t * (landing[2] - mini[2])
@@ -255,7 +255,7 @@ final class PlayerDockVerifyTests: XCTestCase {
         return false
     }
 
-    /// A probe value such as `t=0.430 mini=28,700,40,40 art=30,120,330,330 covered=1 presented=1 …`.
+    /// A probe value such as `t=0.430 mini=28,700,40,40 art=30,120,330,330 covered=1 presented=1 â€¦`.
     private struct DockSample {
         let raw: String
         init(_ raw: String) { self.raw = raw }
@@ -277,13 +277,13 @@ final class PlayerDockVerifyTests: XCTestCase {
         }
     }
 
-    /// The number after `key=` in a probe value such as `t=0.430 mini=… presented=1 holds=12`.
+    /// The number after `key=` in a probe value such as `t=0.430 mini=â€¦ presented=1 holds=12`.
     private func number(_ key: String, in value: String) -> Double? {
         value.split(separator: " ").first { $0.hasPrefix(key + "=") }.flatMap { Double($0.dropFirst(key.count + 1)) }
     }
 
     private func playASong(_ app: XCUIApplication) throws {
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 15), "no Search tab")
         searchTab.tap()
         let field = app.textFields["search.field"]
@@ -329,3 +329,4 @@ private final class ShotBox: @unchecked Sendable {
     private var isStopped: Bool { lock.lock(); defer { lock.unlock() }; return stopped }
     private var taken: Int { lock.lock(); defer { lock.unlock() }; return shots.count }
 }
+

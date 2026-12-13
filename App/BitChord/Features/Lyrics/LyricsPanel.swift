@@ -358,7 +358,7 @@ private struct LyricsList: View {
                                 )
                             ))
                             .id(index)
-                            .onGeometryChange(for: CGFloat.self, of: { $0.frame(in: .named(Self.space)).minY }) { rowTops.tops[index] = $0 }
+                            .observeGeometryChange(of: { $0.frame(in: .named(Self.space)).minY }) { rowTops.tops[index] = $0 }
                             .onAppear { visibleRows.insert(index) }
                             .onDisappear {
                                 visibleRows.remove(index)
@@ -380,7 +380,7 @@ private struct LyricsList: View {
             // letters, and knocked the platform-drawn lines off their frames.
             .mask(fadingEdges)
             .padding(.horizontal, -chrome.bleed)
-            .onGeometryChange(for: CGFloat.self, of: { $0.size.height }) { viewportHeight = $0 }
+            .observeGeometryChange(of: { $0.size.height }) { viewportHeight = $0 }
             .modifier(ScrollInteractionTracking(model: model, onTravel: travel))
             .simultaneousGesture(SpatialTapGesture(coordinateSpace: .local).onEnded { value in
                 // With the controls away, the lower half of the page is the way to bring them back;

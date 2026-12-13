@@ -25,7 +25,7 @@ struct SongRow: View {
         HStack(spacing: 12) {
             leading(isCurrent: isCurrent)
             VStack(alignment: .leading, spacing: 2) {
-                ExplicitSongTitle(song: song, font: AppTheme.Typeface.title, color: isCurrent ? .accentColor : .primary)
+                ExplicitSongTitle(song: song, font: AppTheme.Typeface.title, color: isCurrent ? AppTheme.joiOrange : .primary)
                 Text(subtitle ?? song.artist)
                     .font(AppTheme.Typeface.bodySmall)
                     .foregroundStyle(.secondary)
@@ -76,7 +76,7 @@ struct SongRow: View {
                 if isCurrent {
                     Image(systemName: "waveform")
                         .symbolEffect(.variableColor.iterative, isActive: player.isPlaying)
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(AppTheme.joiOrange)
                 } else {
                     Text("\(number)")
                         .font(AppTheme.Typeface.bodySmall.monospacedDigit())
@@ -142,7 +142,7 @@ struct SwipeToQueue: ViewModifier {
                     if offset > 4 {
                         Image(systemName: playNext ? AppSymbol.playNext : AppSymbol.addToQueue)
                             .font(.system(size: 20, weight: .semibold))
-                            .foregroundStyle(armed ? Color.accentColor : .secondary)
+                            .foregroundStyle(armed ? AppTheme.joiOrange : .secondary)
                             .padding(.leading, AppTheme.gutter)
                             .scaleEffect(armed ? 1.15 : 1)
                     }

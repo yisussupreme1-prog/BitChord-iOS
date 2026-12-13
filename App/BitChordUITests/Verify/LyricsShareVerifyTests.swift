@@ -1,4 +1,4 @@
-import XCTest
+﻿import XCTest
 
 /// Verifies sharing lyrics end to end. Run it from the folder that holds `BitChord.xcworkspace`:
 /// `xcodebuild test -workspace BitChord.xcworkspace -scheme BitChord -testPlan BitChordE2E
@@ -71,7 +71,7 @@ final class LyricsShareVerifyTests: XCTestCase {
     // MARK: Helpers
 
     private func playASong(_ app: XCUIApplication) throws {
-        let searchTab = app.tabBars.buttons.element(boundBy: 3)
+        let searchTab = app.buttons["tab.search"]
         XCTAssertTrue(searchTab.waitForExistence(timeout: 15), "no Search tab")
         searchTab.tap()
         let field = app.textFields["search.field"]
@@ -103,8 +103,8 @@ final class LyricsShareVerifyTests: XCTestCase {
         return element.label == label
     }
 
-    /// The marking on a chosen line rides in the accessibility value — the selected trait belongs
-    /// to the line being sung — so that is where the drive reads what is picked.
+    /// The marking on a chosen line rides in the accessibility value â€” the selected trait belongs
+    /// to the line being sung â€” so that is where the drive reads what is picked.
     private func waitForValue(_ value: String, on element: XCUIElement, timeout: TimeInterval = 10) -> Bool {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
@@ -114,3 +114,4 @@ final class LyricsShareVerifyTests: XCTestCase {
         return element.value as? String == value
     }
 }
+
