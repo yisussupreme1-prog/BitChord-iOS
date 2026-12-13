@@ -1,0 +1,41 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches:
+      - codex/joi-tunes-redesign
+    paths:
+      - '.github/workflows/build-ipa.yml'
+      - 'App/**'
+      - 'BitChordKit/**'
+      - 'BitChord.xcworkspace/**'
+      - 'scripts/make-ipa.sh'
+      - 'scripts/verify-ipa.sh'
+      - 'ExportOptions.plist'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unsigned-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build SideStore IPA
+    runs-on: xcode-27
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Build and verify IPA
+        run: scripts/make-ipa.sh
+      - name: Upload IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: BitChord-SideStore-IPA
+          path: build/*.ipa
+          if-no-files-found: error
+          retention-days: 14
