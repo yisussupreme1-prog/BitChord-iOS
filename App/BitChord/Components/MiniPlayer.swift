@@ -101,7 +101,7 @@ struct MiniPlayer: View {
             if settings.reduceDynamicBlur {
                 shape.fill(Color(.secondarySystemBackground)).overlay {
                     LinearGradient(
-                        colors: [AppTheme.joiOrange.opacity(0.18), AppTheme.joiOrange.opacity(0.06), .clear],
+                        gradient: Gradient(colors: [AppTheme.joiOrange.opacity(0.18), AppTheme.joiOrange.opacity(0.06), Color.clear]),
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     }
@@ -110,7 +110,7 @@ struct MiniPlayer: View {
             } else {
                 shape.fill(.regularMaterial).overlay {
                     LinearGradient(
-                        colors: [AppTheme.joiOrange.opacity(0.22), AppTheme.joiOrange.opacity(0.08), .clear],
+                        gradient: Gradient(colors: [AppTheme.joiOrange.opacity(0.22), AppTheme.joiOrange.opacity(0.08), Color.clear]),
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
