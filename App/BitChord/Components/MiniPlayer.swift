@@ -1,4 +1,4 @@
-﻿import BitChordCore
+import BitChordCore
 import SwiftUI
 
 // Ports ui/components/MiniPlayer.kt: the frosted bar above the tab bar. Play/pause, next, a
@@ -101,16 +101,16 @@ struct MiniPlayer: View {
             if settings.reduceDynamicBlur {
                 shape.fill(Color(.secondarySystemBackground)).overlay {
                     LinearGradient(
-                        gradient: Gradient(colors: [AppTheme.joiOrange.opacity(0.18), AppTheme.joiOrange.opacity(0.06), Color.clear]),
+                        colors: [AppTheme.joiOrange.opacity(0.18), AppTheme.joiOrange.opacity(0.06), .clear],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
-                    }
+                    )
                     .clipShape(shape)
                 }
             } else {
                 shape.fill(.regularMaterial).overlay {
                     LinearGradient(
-                        gradient: Gradient(colors: [AppTheme.joiOrange.opacity(0.22), AppTheme.joiOrange.opacity(0.08), Color.clear]),
+                        colors: [AppTheme.joiOrange.opacity(0.22), AppTheme.joiOrange.opacity(0.08), .clear],
                         startPoint: .topLeading,
                         endPoint: .bottomTrailing
                     )
