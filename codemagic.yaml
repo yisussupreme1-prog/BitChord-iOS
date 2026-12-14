@@ -30,7 +30,3 @@ workflows:
     artifacts:
       - build/ipa/*.ipa
       - build/BitChord.xcarchive/**
-    publishing:
-      email:
-        recipients:
-          - $RECIPIENT_EMAIL
