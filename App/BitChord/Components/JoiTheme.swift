@@ -232,6 +232,10 @@ struct JoiSectionHeader: View {
 /// Métricas Joi.
 enum JoiMetrics {
     static let pageGutter: CGFloat = 16
+    static let cardSpacing: CGFloat = 14
+    static let floatingBarMaxWidth: CGFloat = 640
+    static let barTopPadding: CGFloat = 8
+    static let barBottomPadding: CGFloat = 8
     static let artworkCorner: CGFloat = 24
     static let cardWidth: CGFloat = 164
     static let cardHeight: CGFloat = 164

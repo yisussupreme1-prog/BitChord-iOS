@@ -145,7 +145,7 @@ private struct JoiShelfRow: View {
             JoiSectionHeader(title: shelf.title, subtitle: shelf.subtitle)
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: JoiMetrics.cardSpacing) {
-                    ForEach(Array(shelf.items.prefix(8)), id: \.browseId ?? "") { item in
+                    ForEach(Array(shelf.items.prefix(8)), id: \.self) { item in
                         JoiShelfCard(item: item, width: JoiMetrics.cardWidth, isHero: false)
                             .onTapGesture { onOpen(item) }
                             .onLongPressGesture(minimumDuration: 0.4) { onMenu(item) }
@@ -285,9 +285,4 @@ private struct JoiHomeSkeleton: View {
         .padding(.horizontal, JoiMetrics.pageGutter)
         .padding(.bottom, JoiMetrics.shelfSpacing)
     }
-}
-
-extension HomeShelf {
-    /// Reuse the feed key from the original HomeScreen.
-    var feedKey: String { title.lowercased() }
 }

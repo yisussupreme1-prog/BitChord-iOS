@@ -434,8 +434,6 @@ extension ShelfItem {
 }
 
 extension HomeShelf {
-    /// Reuse the feed key from the original HomeScreen.
-    var feedKey: String { title.lowercased() }
     /// La URL de la carátula de la estantería, si la tiene.
     var thumbnailUrl: String? { nil }
 }
