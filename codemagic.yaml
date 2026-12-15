@@ -8,24 +8,11 @@ workflows:
       - name: Install dependencies
         script: |
           cd "$FCI_BUILD_DIR"
-          # BitChord usa Swift Package Manager (BitChordKit/Package.swift); las dependencias
-          # se resuelven solas con xcodebuild.
-      - name: Build archive
+          # Swift Package Manager resuelve las dependencias de BitChordKit.
+      - name: Build unsigned IPA
         script: |
           cd "$FCI_BUILD_DIR"
-          xcodebuild -workspace BitChord.xcworkspace \
-            -scheme BitChord \
-            -configuration Release \
-            -sdk iphoneos \
-            -archivePath "$FCI_BUILD_DIR/build/BitChord.xcarchive" \
-            archive
-      - name: Export IPA
-        script: |
-          cd "$FCI_BUILD_DIR"
-          xcodebuild -exportArchive \
-            -archivePath build/BitChord.xcarchive \
-            -exportOptionsPlist ExportOptions.plist \
-            -exportPath build/ipa
+          chmod +x scripts/make-ipa.sh scripts/verify-ipa.sh
+          scripts/make-ipa.sh
     artifacts:
-      - build/ipa/*.ipa
-      - build/BitChord.xcarchive/**
+      - build/BitChord-*.ipa
