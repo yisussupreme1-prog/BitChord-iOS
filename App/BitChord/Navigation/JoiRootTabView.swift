@@ -292,6 +292,12 @@ private struct JoiTabStack<Content: View>: View {
     let content: Content
     @Environment(AppRouter.self) private var router
 
+    init(tab: JoiTab, appTab: AppTab, @ViewBuilder content: () -> Content) {
+        self.tab = tab
+        self.appTab = appTab
+        self.content = content()
+    }
+
     var body: some View {
         NavigationStack(path: pathBinding) {
             content
