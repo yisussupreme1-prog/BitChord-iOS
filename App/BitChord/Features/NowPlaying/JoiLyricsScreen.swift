@@ -168,7 +168,7 @@ struct JoiArtistScreen: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
-                        .font(AppTheme.Typeface.sectionHeader)
+                        .font(JoiTypeface.sectionHeader)
                         .foregroundStyle(.primary)
                     if let subtitle {
                         Text(subtitle)

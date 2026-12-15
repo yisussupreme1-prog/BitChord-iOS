@@ -43,7 +43,7 @@ struct JoiHomeScreen: View {
                     case .error(let message):
                         JoiBrowseMessage(message: message, actionTitle: "Retry") { reload() }
                     case .success(let shelves):
-                        JoiHomeShelfList(shelves, width: proxy.size.width, listStyle: listStyle,
+                        JoiHomeShelfList(shelves: shelves, width: proxy.size.width, listStyle: listStyle,
                                          onOpen: openItem, onMenu: openMenu)
                     }
                 }
@@ -244,7 +244,7 @@ private struct JoiSignInBanner: View {
     }
 }
 
-private struct JoiBrowseMessage: View {
+struct JoiBrowseMessage: View {
     let message: String
     var actionTitle: String?
     var action: (() -> Void)?

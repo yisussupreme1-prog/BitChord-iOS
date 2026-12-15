@@ -19,21 +19,6 @@ struct JoiAlbumPlaylistScreen: View {
     var body: some View { AlbumPlaylistScreen(browseId: browseId, seed: seed) }
 }
 
-/// Página de artista (ya tiene piel Joi en JoiLyricsScreen.swift).
-struct JoiArtistScreen: View {
-    let browseId: String
-    let seed: BrowseItem?
-    var body: some View { JoiArtistScreenJoi(browseId: browseId, seed: seed) }
-}
-
-/// Reexport del JoiArtistScreen definido en JoiLyricsScreen.swift con nombre distinto
-/// para evitar colisión con este stub.
-private struct JoiArtistScreenJoi: View {
-    let browseId: String
-    let seed: BrowseItem?
-    var body: some View { ArtistScreen(browseId: browseId, seed: seed) }
-}
-
 /// Mood / Genre.
 struct JoiMoodGenreScreen: View {
     let moodGenre: MoodGenre

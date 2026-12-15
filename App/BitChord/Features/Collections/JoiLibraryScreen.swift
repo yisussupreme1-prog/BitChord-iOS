@@ -28,7 +28,7 @@ struct JoiLibraryScreen: View {
                 VStack(alignment: .leading, spacing: 0) {
                     JoiTopBarDefault(
                         title: L10n.library,
-                        subtitle: store.service.accountName.map { "\($0) • Your music library" } ?? "Your music library",
+                        subtitle: store.service.accountName.isEmpty ? "Your music library" : "\(store.service.accountName) • Your music library",
                         trailing: HStack(spacing: 10) {
                             JoiIconButton(symbol: "line.3.horizontal.decrease.circle") {
                                 showingSort = true
@@ -132,8 +132,8 @@ private struct JoiLibraryCard: View {
                 .font(AppTheme.Typeface.headline)
                 .foregroundStyle(.primary)
                 .lineLimit(2)
-            if let subtitle = shelf.subtitle {
-                Text(subtitle)
+            if !shelf.subtitle.isEmpty {
+                Text(shelf.subtitle)
                     .font(AppTheme.Typeface.bodySmall)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -203,7 +203,7 @@ private struct JoiLibraryList: View {
                         Task { await store.loadLibrary() }
                     }
                 case .success(let page):
-                    JoiAccountShelves(page, listStyle: .list, pinned: settings.pinnedPlaylists,
+                    JoiAccountShelves(page: page, pinned: settings.pinnedPlaylists,
                                       onOpen: onOpen, onLongPress: onLongPress, onShowAll: onShowAll)
                 }
             }
@@ -214,6 +214,27 @@ private struct JoiLibraryList: View {
     @Environment(AppRouter.self) private var _modelRouter
 }
 
+private struct JoiAccountShelves: View {
+    let page: LibraryPage
+    let pinned: [String]
+    let onOpen: (ShelfItem) -> Void
+    let onLongPress: (ShelfItem) -> Void
+    let onShowAll: (HomeShelf) -> Void
+
+    var body: some View {
+        let playlistsTitle = YTMusicRepository.playlistsShelfTitle
+        VStack(alignment: .leading, spacing: 0) {
+            if !page.shelves.contains(where: { $0.title == playlistsTitle }) {
+                let empty = HomeShelf(title: playlistsTitle, items: [])
+                JoiLibraryListSection(shelf: empty, onOpen: onOpen, onLongPress: onLongPress, onShowAll: onShowAll)
+            }
+            ForEach(Array(page.shelves.enumerated()), id: \.element.title) { _, shelf in
+                let visible = shelf.title == playlistsTitle ? shelf.pinnedFirst(pinned) : shelf
+                JoiLibraryListSection(shelf: visible, onOpen: onOpen, onLongPress: onLongPress, onShowAll: onShowAll)
+            }
+        }
+    }
+}
 /// Una sección de lista Joi con icono, título, conteo y chevron.
 private struct JoiLibraryListSection: View {
     let shelf: HomeShelf
@@ -337,7 +358,7 @@ private struct JoiNewShelfCard: View {
 }
 
 /// Estado vacío Joi.
-private struct JoiEmptyState: View {
+struct JoiEmptyState: View {
     let message: String
     let action: String
     let onAction: () -> Void

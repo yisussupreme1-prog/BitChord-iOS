@@ -46,7 +46,7 @@ struct JoiNowPlayingScreen: View {
         if let song = player.currentSong {
             VStack(spacing: 16) {
                 // Carátula grande.
-                JoiAnimatedArtwork(song: song, size: 260, isPlaying: player.isPlaying)
+                JoiArtworkCard(url: song.artworkURL(at: 640), size: 260, isPlaying: player.isPlaying)
                     .padding(.top, 10)
 
                 VStack(alignment: .leading, spacing: 4) {
@@ -104,7 +104,7 @@ struct JoiNowPlayingScreen: View {
     @ViewBuilder
     private func JoiQueuePanel() -> some View {
         let songs = player.queueState.songs
-        guard !songs.isEmpty else { return }
+        if !songs.isEmpty {
 
         VStack(alignment: .leading, spacing: 12) {
             HStack {
@@ -140,6 +140,7 @@ struct JoiNowPlayingScreen: View {
         }
         .padding(.horizontal, JoiMetrics.pageGutter)
         .padding(.bottom, 10)
+        }
     }
 
     private struct JoiQueueRow: View {
