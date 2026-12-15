@@ -9,12 +9,11 @@ workflows:
         script: |
           cd "$FCI_BUILD_DIR"
           # BitChord usa Swift Package Manager (BitChordKit/Package.swift); las dependencias
-          # se resuelven solas con xcodebuild. Si hubiera CocoaPods, descomenta:
-          # bundle install && bundle exec pod install
+          # se resuelven solas con xcodebuild.
       - name: Build archive
         script: |
           cd "$FCI_BUILD_DIR"
-          xcodebuild -workspace App/BitChord.xcworkspace \
+          xcodebuild -workspace BitChord.xcworkspace \
             -scheme BitChord \
             -configuration Release \
             -sdk iphoneos \
