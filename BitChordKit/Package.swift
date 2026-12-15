@@ -2,6 +2,7 @@
 import PackageDescription
 
 let core: Target.Dependency = "BitChordCore"
+let onnxRuntime: Target.Dependency = .product(name: "onnxruntime", package: "onnxruntime-swift-package-manager")
 
 let modules: [(name: String, dependencies: [Target.Dependency])] = [
     ("BitChordCore", []),
@@ -12,7 +13,7 @@ let modules: [(name: String, dependencies: [Target.Dependency])] = [
     ("AudioCache", [core, "StreamResolution"]),
     ("PlaybackPolicy", [core]),
     ("Playback", [core, "PlaybackQueue", "AudioDSP", "AudioCache", "PlaybackPolicy"]),
-    ("Automix", [core, "AudioDSP", "AutomixAnalyzer"]),
+    ("Automix", [core, "AudioDSP", "AutomixAnalyzer", onnxRuntime]),
     ("Lyrics", [core]),
     ("Downloads", [core]),
     ("Sources", [core]),
@@ -42,6 +43,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/amosavian/AMSMB2.git", from: "4.0.0"),
+        .package(url: "https://github.com/jib63/onnxruntime-swift-package-manager", exact: "1.24.2"),
     ],
     targets: modules.map { module in
         .target(name: module.name, dependencies: module.dependencies, resources: moduleResources[module.name])
